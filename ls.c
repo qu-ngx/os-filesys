@@ -5,6 +5,14 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 
+static void printPerms(mode_t mode) {
+    char perms[11];
+    perms[10] = '\0'; // null terminator
+    perms[0] = S_ISDIR(mode) ? 'd' : '-'; 
+
+    printf("%s", perms);
+}
+
 int main(int argc, char *argv[]) {
     int toggle = 0; // default mode (0): print only file names (./ls dir_name), mode (1): (./ls -l or ./ls -l dir_name)
     const char *currdir = ".";  
