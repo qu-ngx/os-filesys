@@ -35,6 +35,15 @@ int main(int argc, char *argv[]) {
         if (!toggle) {
             printf("%s\n", name);
         } else {
+            char path[1024];
+            snprintf(path, sizeof(path), "%s/%s", currdir, name);
+
+            struct stat st;
+            if (stat(path, &st) == -1) {
+                perror("stat");
+                continue;
+            }
+
         }
     }
 
