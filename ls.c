@@ -20,6 +20,11 @@ static void printPerms(mode_t mode) {
     perms[5] = (mode & S_IWGRP) ? 'w' : '-';
     perms[6] = (mode & S_IXGRP) ? 'x' : '-';
 
+    // others
+    perms[7] = (mode & S_IROTH) ? 'r' : '-';
+    perms[8] = (mode & S_IWOTH) ? 'w' : '-';
+    perms[9] = (mode & S_IXOTH) ? 'x' : '-';
+
     printf("%s", perms);
 }
 
