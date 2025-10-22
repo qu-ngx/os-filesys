@@ -9,6 +9,17 @@ int main(int argc, char *argv[]) {
     int toggle = 0; // default mode (0): print only file names (./ls dir_name), mode (1): (./ls -l or ./ls -l dir_name)
     const char *currdir = ".";  
 
+    if (argc > 1) {
+        if (strcmp(argv[1], "-l") == 0) {
+            toggle = 1;
+            if (argc > 2) {
+                currdir = argv[2];
+            }
+        } else {
+            currdir = argv[1];
+        }
+    }
+
     DIR *dirPtr = opendir(currdir);
     if (dirPtr == NULL) {
         perror("opendir");
