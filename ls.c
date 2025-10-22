@@ -19,6 +19,8 @@ int main(int argc, char *argv[]) {
     while ((d = readdir(dirPtr)) != NULL) {
         const char *name = d->d_name;
 
+        if (strcmp(name, ".") == 0 || strcmp(name, "..") == 0) continue; 
+
         if (!toggle) {
             printf("%s\n", name);
         } else {
