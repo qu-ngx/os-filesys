@@ -19,6 +19,10 @@ static void goTo(const char *currPath) {
 int main(int argc, char *argv[]) {
     const char *start = "."; 
 
+    // if there is > 1 argument (ie: ./find /qungx)
+    if (argc > 1) {
+        start = argv[1];
+    }
 
     goTo(start);
     return 0;
