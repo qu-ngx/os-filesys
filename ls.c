@@ -10,6 +10,11 @@ static void printPerms(mode_t mode) {
     perms[10] = '\0'; // null terminator
     perms[0] = S_ISDIR(mode) ? 'd' : '-'; 
 
+    // owners
+    perms[1] = (mode & S_IRUSR) ? 'r' : '-';
+    perms[2] = (mode & S_IWUSR) ? 'w' : '-';
+    perms[3] = (mode & S_IXUSR) ? 'x' : '-';
+
     printf("%s", perms);
 }
 
