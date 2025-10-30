@@ -67,6 +67,12 @@ int main(int argc, char *argv[]) {
                 continue;
             }
 
+            printPerms(st.st_mode);
+            printf(" %ld", (long)st.st_nlink);
+            printf(" %d", st.st_uid);
+            printf(" %d", st.st_gid);
+            printf(" %ld", (long)st.st_size);
+            printf(" %s\n", name);
         }
     }
 
