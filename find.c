@@ -14,6 +14,8 @@ static void goTo(const char *currPath) {
 
     printf("%s\n", currPath);
 
+    if (!S_ISDIR(st.st_mode)) return; 
+
 }
 
 int main(int argc, char *argv[]) {
