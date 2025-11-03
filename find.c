@@ -16,6 +16,14 @@ static void goTo(const char *currPath) {
 
     if (!S_ISDIR(st.st_mode)) return; 
 
+    DIR *dirPtr = opendir(currPath);
+    if (dirPtr == NULL) {
+        perror("opendir");
+        return;
+    }
+
+
+    closedir(dirPtr);
 }
 
 int main(int argc, char *argv[]) {
