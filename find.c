@@ -25,6 +25,7 @@ static void goTo(const char *currPath) {
     struct dirent *d; // smaller files / folders (nodes) / (a dirent object) in that tree 
     while ((d = readdir(dirPtr)) != NULL) {
         const char *name = d->d_name;
+        if (strcmp(name, ".") == 0 || strcmp(name, "..") == 0) continue; // if current dir on backward dir, skip
     }
 
     closedir(dirPtr);
