@@ -26,6 +26,10 @@ static void goTo(const char *currPath) {
     while ((d = readdir(dirPtr)) != NULL) {
         const char *name = d->d_name;
         if (strcmp(name, ".") == 0 || strcmp(name, "..") == 0) continue; // if current dir on backward dir, skip
+
+        char child[1024];
+        snprintf(child, sizeof(child), "%s/%s", currPath, name);
+        goTo(child);
     }
 
     closedir(dirPtr);
