@@ -10,3 +10,6 @@ myls: ls.c
 
 myfind: find.c
 	$(CC) $(CFLAGS) -o find find.c
+
+clean:
+	rm -f ls find
